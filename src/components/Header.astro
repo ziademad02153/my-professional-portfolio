@@ -1,0 +1,19 @@
+---
+// Portrait (also the way back to the top), contact and menu buttons.
+import { person } from '../data/content';
+---
+
+<header class="top">
+  <a class="chip me" href="#top" aria-label={`${person.name}, back to start`}>
+    <canvas aria-hidden="true"></canvas>
+    <span>{person.short.toUpperCase()}</span>
+  </a>
+  <div>
+    <a class="chip mid talk" href={`mailto:${person.email}`}>
+      CONTACT
+    </a>
+    <button class="chip mid" id="menu-button" type="button" aria-expanded="false" aria-controls="deep">
+      <span class="label">MENU</span>
+    </button>
+  </div>
+</header>

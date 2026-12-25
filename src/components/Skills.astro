@@ -1,0 +1,26 @@
+---
+// Tools, grouped by the kind of work.
+import { skills, word } from '../data/content';
+---
+
+<section class="kit" id="skills" aria-label="Skills">
+  <p class="word" aria-hidden="true">
+    {word}
+  </p>
+  <div class="cols">
+    {skills.map((s) => (
+      <div>
+        <h3>
+          {s.head.map((l) => (
+            <span>{l}</span>
+          ))}
+        </h3>
+        <ul>
+          {s.items.map((t) => (
+            <li>{t}</li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+</section>

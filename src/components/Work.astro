@@ -1,0 +1,55 @@
+---
+// The four chosen projects on their arc, and the wall plan that follows them.
+import Glyph from './Glyph.astro';
+import { more, person, projects } from '../data/content';
+---
+
+<section class="work" aria-label="Work">
+  <div class="bar" aria-hidden="true">
+    <div class="echo"></div>
+  </div>
+  <span class="cue" aria-hidden="true">
+    Scroll
+  </span>
+  <span class="cue" aria-hidden="true">
+    Scroll
+  </span>
+  <p class="rest">
+    <a href={`${person.github}?tab=repositories`} target="_blank" rel="noopener" title="The public ones are on GitHub">
+      +{more} more projects
+    </a>
+    <span>My favs</span>
+  </p>
+  <ol class="works">
+    {projects.map((p, i) => (
+      <li>
+        <span class="when">
+          <Glyph kind={p.glyph} />
+          {p.verb}
+        </span>
+        <button class="cover" type="button" aria-label={`Open ${p.name}`}>
+          <img src={p.image} alt="" width="1280" height="720" />
+          <span class="caption" aria-hidden="true">
+            {p.line}
+            <b>View project</b>
+          </span>
+        </button>
+        <span class="name">{p.name}</span>
+        <p class="note">{p.text}</p>
+      </li>
+    ))}
+  </ol>
+</section>
+<div class="track" aria-hidden="true"></div>
+
+<section class="plan" aria-hidden="true">
+  <div class="cells">
+    {projects.map((p, i) => (
+      <>
+        <i></i>
+        <b class={i % 2 ? 'sans' : ''}>{i % 2 ? p.verb : p.name}</b>
+        <i class={i % 3 === 1 ? 'dot' : ''}></i>
+      </>
+    ))}
+  </div>
+</section>

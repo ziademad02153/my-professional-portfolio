@@ -1,0 +1,28 @@
+---
+// Where and with whom, beside the taped CV.
+import { cv, facts } from '../data/content';
+---
+
+<section class="facts">
+  <dl data-warp>
+    {facts.map(([k, v]) => (
+      <div>
+        <dt>{k}</dt>
+        <dd>{v}</dd>
+      </div>
+    ))}
+  </dl>
+  <div class="cv" id="cv">
+    <a class="sheet" href={cv} target="_blank" rel="noopener" aria-label="Open the CV as a PDF">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M6 18 18 6M8 6h10v10" />
+      </svg>
+      <span>
+        <img src="/cv.webp" alt="" width="900" height="1273" loading="lazy" />
+      </span>
+    </a>
+    <a class="button" href={cv} download="Ziad Emad Allam CV.pdf">
+      Download CV
+    </a>
+  </div>
+</section>

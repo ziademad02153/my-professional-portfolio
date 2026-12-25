@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import About from '../components/About.astro';
+import Certificates from '../components/Certificates.astro';
+import Dialogs from '../components/Dialogs.astro';
+import Experience from '../components/Experience.astro';
+import Facts from '../components/Facts.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import Intro from '../components/Intro.astro';
+import Skills from '../components/Skills.astro';
+import Statement from '../components/Statement.astro';
+import Strengths from '../components/Strengths.astro';
+import Work from '../components/Work.astro';
+import { person } from '../data/content';
+---
+
+<Base title={person.name} description={`${person.name}. ${person.role}`}>
+  <Header />
+  <main id="top">
+    <Intro />
+    <Work />
+    <Statement />
+    <div class="storm">
+      <About />
+      <Skills />
+      <Facts />
+      <section class="record">
+        <Experience />
+        <Certificates />
+      </section>
+      <Strengths />
+    </div>
+    <div class="metal" aria-hidden="true"></div>
+  </main>
+  <Footer />
+  <Dialogs />
+</Base>

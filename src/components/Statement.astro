@@ -1,0 +1,8 @@
+---
+// One sentence, set large.
+import { statement } from '../data/content';
+---
+
+<section class="say" id="about">
+  <h2>{statement.map(([t, bold]) => (bold ? <strong>{t}</strong> : <span>{t}</span>))}</h2>
+</section>

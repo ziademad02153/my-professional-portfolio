@@ -1,0 +1,20 @@
+---
+// Opening screen: name, role, actions and profile links.
+import Socials from './Socials.astro';
+import { person } from '../data/content';
+---
+
+<section class="intro">
+  <h1>{person.name}</h1>
+  <p class="role">{person.role}</p>
+  <p>{person.pitch}</p>
+  <div class="actions">
+    <a class="button" href="#zedx">
+      See the work
+    </a>
+    <a class="link" href={`mailto:${person.email}`}>
+      Get in touch
+    </a>
+  </div>
+  <Socials />
+</section>

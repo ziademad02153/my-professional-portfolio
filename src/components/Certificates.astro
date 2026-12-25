@@ -1,0 +1,30 @@
+---
+// Certificates as taped stickers that open full size.
+import { certificates } from '../data/content';
+---
+
+<div id="certificates">
+  <h3>CERTIFICATES</h3>
+  <ul>
+    {certificates.map((c) => (
+      <li>
+        {c.image && (
+          <button type="button" class="sticker" data-cert={c.image} aria-label={`See the ${c.name} certificate`}>
+            <img src={`/certificates/${c.image}.webp`} alt="" loading="lazy" />
+          </button>
+        )}
+        <div>
+          <strong>{c.name}</strong>
+          <span>
+            {c.by}, {c.year}
+          </span>
+          {c.proof && (
+            <a href={c.proof} target="_blank" rel="noopener" aria-label={`Verify ${c.name}`}>
+              Verify
+            </a>
+          )}
+        </div>
+      </li>
+    ))}
+  </ul>
+</div>

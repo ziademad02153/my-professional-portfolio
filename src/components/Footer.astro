@@ -1,0 +1,45 @@
+---
+// Closing screen and menu: navigation, contact and profile links.
+import Socials from './Socials.astro';
+import { person } from '../data/content';
+---
+
+<footer class="deep" id="deep">
+  <nav aria-label="Main">
+    <a class="big" href="#top">
+      HOME
+    </a>
+    <ul>
+      <li>
+        <a href="#zedx">WORK</a>
+      </li>
+      <li>
+        <a href="#about">ABOUT</a>
+      </li>
+      <li>
+        <a href="#skills">SKILLS</a>
+      </li>
+      <li>
+        <a href="#certificates">CERTIFICATES</a>
+      </li>
+      <li>
+        <a href="#cv">CV</a>
+      </li>
+    </ul>
+  </nav>
+  <div class="mail">
+    <a class="big" href={`mailto:${person.email}`}>
+      CONTACT
+    </a>
+    <button type="button" id="copy" data-mail={person.email}>
+      ( <span aria-live="polite">Copy address</span> )
+    </button>
+  </div>
+  <div class="foot">
+    <Socials />
+    <p>
+      {person.name}. {person.role}
+      <br />© {Math.max(2027, new Date().getFullYear())}
+    </p>
+  </div>
+</footer>

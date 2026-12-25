@@ -1,0 +1,21 @@
+---
+// Jobs, each under the logo of its employer.
+import { jobs } from '../data/content';
+---
+
+<div>
+  <h3>EXPERIENCE</h3>
+  <ul>
+    {jobs.map((j) => (
+      <li>
+        <div class="sticker logo">
+          <img src={`/logos/${j.logo}.webp`} alt="" width="540" height="360" loading="lazy" />
+        </div>
+        <strong>{j.role}</strong>
+        <span>{j.at}</span>
+        <em>{j.when}</em>
+        <p>{j.text}</p>
+      </li>
+    ))}
+  </ul>
+</div>
